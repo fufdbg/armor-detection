@@ -46,6 +46,7 @@
 │   │   └── config/{offline,camera}.yaml
 │   ├── armor_detector_ros/        # ROS 2 检测节点 + launch
 │   └── armor_camera/              # V4L2 相机节点 + MVS 工业相机节点 + 图像序列播放器
+├── start_demo.sh                  # 一键实机演示（相机 + 检测 + 面板）
 ├── assets/                        # 离线帧（720×432）与演示序列
 ├── tools/                         # 端到端测试 / 特征与边界分析 / 曝光测量
 └── docs/                          # 结果图、测量数据、留样
@@ -102,6 +103,14 @@ ros2 launch armor_detector_ros camera.launch.py device:=0 width:=1280 height:=10
 这台相机走 USB3 Vision，不是 UVC，**不会出现 `/dev/video*`**，所以用
 `mvs_camera_node`（MVS SDK，`/opt/MVS`）而不是 `camera_node`。原生 1280×1024、BGR8，
 实测约 46 fps（`ros2 topic hz /image_raw`）。
+
+最省事的方式（构建后一条命令，自动开面板，q 退出）：
+
+```bash
+EXPOSURE_US=15000 ./start_demo.sh
+```
+
+手动分步：
 
 ```bash
 # 终端 1：只看相机画面（先调曝光与对焦）
