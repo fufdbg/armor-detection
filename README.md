@@ -27,7 +27,7 @@
 | 设计记录（7.2.1） | 目标与干扰、成像与曝光、特征分布、逐级通过表、失效边界 | 第 3 节 |
 | 离线检测（7.2.2） | 原图坐标、颜色正确、0～3 标注、无漏检误检 | `docs/result_offline.png` |
 | 参数管理 | 离线与相机各一份参数文件，README 说明差异 | `src/armor_detector/config/{offline,camera}.yaml` |
-| 实机检测（7.2.3） | 相机节点 + 检测节点 launch；无相机时用同契约的序列源完成全链路演示 | 第 5 节 |
+| 实机检测（7.2.3） | MVS 工业相机节点 + 检测节点 launch；无相机时用同契约的序列源完成全链路演示 | 第 5 节 |
 | 同帧留样 + 离线复跑 | `~/snapshot` 服务，同一回调内成对写出原图/结果图/JSON/header；离线复跑逐点一致 | `docs/snapshot_example/` |
 | 提交无构建产物 | 不含 `build/ install/ log/` | 交付目录 |
 
@@ -45,7 +45,7 @@
 │   │   ├── test/test_detector.cpp
 │   │   └── config/{offline,camera}.yaml
 │   ├── armor_detector_ros/        # ROS 2 检测节点 + launch
-│   └── armor_camera/              # V4L2 相机节点 + 图像序列播放器
+│   └── armor_camera/              # V4L2 相机节点 + MVS 工业相机节点 + 图像序列播放器
 ├── assets/                        # 离线帧（720×432）与演示序列
 ├── tools/                         # 端到端测试 / 特征与边界分析 / 曝光测量
 └── docs/                          # 结果图、测量数据、留样
@@ -96,6 +96,39 @@ mean detect time: 0.439 ms (200 runs)
 # 真实相机（V4L2），检测参数用 src/armor_detector/config/camera.yaml
 ros2 launch armor_detector_ros camera.launch.py device:=0 width:=1280 height:=1024 fps:=60.0
 ```
+
+### 2.1.1 工业相机：Hikrobot MV-CA013-21UC（USB3 Vision）
+
+这台相机走 USB3 Vision，不是 UVC，**不会出现 `/dev/video*`**，所以用
+`mvs_camera_node`（MVS SDK，`/opt/MVS`）而不是 `camera_node`。原生 1280×1024、BGR8，
+实测约 46 fps（`ros2 topic hz /image_raw`）。
+
+```bash
+# 终端 1：只看相机画面（先调曝光与对焦）
+ros2 run armor_camera mvs_camera_node --ros-args -p exposure_us:=15000.0 -p gain_db:=0.0
+
+# 终端 2：看图（best effort，rqt_image_view 黑屏时用它）
+python3 tools/view_topic.py --topic /image_raw
+
+# 终端 3：相机 + 检测（检测参数用 camera.yaml）
+ros2 launch armor_detector_ros mvs.launch.py exposure_us:=15000.0 gain_db:=0.0
+python3 tools/view_topic.py --topic /armor_detection/panel
+ros2 topic echo /armor_detection --once
+```
+
+参数：
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `serial` | 空 | 空=第一台；本机为 `00DA5179506` |
+| `width` / `height` | 0 / 0 | 0=原生 1280×1024，可设 ROI 降带宽 |
+| `exposure_us` | -1 | 手动曝光（µs）；-1 保持相机当前值 |
+| `gain_db` | -1 | 手动增益（dB）；-1 保持 |
+| `fps` | -1 | 采集帧率；-1 不限制 |
+| `grab_timeout_ms` | 1000 | 取流超时 |
+
+曝光经验值：**室内反射光目标 8～20 ms；自发光灯条 1～5 ms**。先把背景压暗、灯条不过曝，
+再谈阈值。相机是独占访问，MVS Viewer 开着时节点会报 `MV_CC_OpenDevice failed`。
 
 ### 2.2 无相机时的等价演示链路
 
@@ -414,6 +447,37 @@ Ki = (p0, p1, p2, p3)   # 0 左灯条上端, 1 右灯条上端, 2 右灯条下�
 ---
 
 ## 5. 实机检测
+
+### 5.0 自己操作：实机检测步骤
+
+> 关键前提：工作区路径必须是纯 ASCII（`rosidl` 在中文路径下会失败）。先复制一份：
+
+```bash
+mkdir -p ~/armor_ws
+cp -r /home/fufdbg/文档/deepseek-harness/default-workspace/. ~/armor_ws/
+cd ~/armor_ws
+source /opt/ros/humble/setup.bash
+colcon build
+source install/setup.bash
+```
+
+1. **确认相机在**：`lsusb | grep 2bdf` 能看到 `MV-CA013-21UC`；MVS Viewer 先关掉（独占）。
+2. **只看画面**：`ros2 run armor_camera mvs_camera_node --ros-args -p exposure_us:=15000.0`，
+   另一个终端 `python3 tools/view_topic.py --topic /image_raw`。调曝光/增益/对焦，直到
+   目标清楚、背景不惨白。
+3. **对准目标**：真的装甲板样件最好；没有的话，把 `assets/offline_frame.jpg` 全屏显示在
+   显示器上，相机对着屏幕拍也能跑通（曝光 8～15 ms）。
+4. **启动检测**：`ros2 launch armor_detector_ros mvs.launch.py exposure_us:=15000.0`，
+   看 `/armor_detection/panel` 与 `ros2 topic echo /armor_detection --once`。
+5. **按逐级计数调参**：看节点日志的 `contours/bars/pairs/verified/final`。
+   - `bars=0`：`gray_threshold` 太高，往 120～150 降；
+   - `pairs>0` 但 `final=0`：数字证据没过，检查曝光（数字太暗/过曝会失败）；
+   - `final` 有误报：把阈值收回，或收紧 `max_gap_length_ratio`。
+   改 `src/armor_detector/config/camera.yaml`，重新 `colcon build` 或直接给节点传 `config_file`。
+6. **留样复核**：`ros2 service call /armor_detector/snapshot std_srvs/srv/Trigger "{}"`，
+   拿 `/tmp/armor_snapshots/*_original.png` 用离线程序复跑、看标注图、再调参。
+7. **演示**：目标入镜→移出→换位再入镜；开关环境灯、拉远、倾斜，观察面板与消息变化；
+   最后留一帧同帧样本，离线复跑必须一致。
 
 ### 5.1 启动链路
 

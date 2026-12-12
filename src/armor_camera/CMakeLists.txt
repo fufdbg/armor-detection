@@ -22,4 +22,22 @@ ament_target_dependencies(image_player rclcpp sensor_msgs cv_bridge)
 
 install(TARGETS camera_node image_player DESTINATION lib/${PROJECT_NAME})
 
+# ---------------------------------------------------------------------------
+# Hikrobot USB3 Vision camera node (optional: only built when MVS SDK exists)
+# ---------------------------------------------------------------------------
+set(MVS_SDK_ROOT "/opt/MVS" CACHE PATH "Hikrobot MVS SDK root")
+if(EXISTS "${MVS_SDK_ROOT}/include/MvCameraControl.h" AND EXISTS "${MVS_SDK_ROOT}/lib/64/libMvCameraControl.so")
+  add_executable(mvs_camera_node src/mvs_camera_node.cpp)
+  target_include_directories(mvs_camera_node PRIVATE "${MVS_SDK_ROOT}/include")
+  target_link_libraries(mvs_camera_node ${OpenCV_LIBS} "${MVS_SDK_ROOT}/lib/64/libMvCameraControl.so")
+  set_target_properties(mvs_camera_node PROPERTIES
+    BUILD_RPATH "${MVS_SDK_ROOT}/lib/64"
+    INSTALL_RPATH "${MVS_SDK_ROOT}/lib/64")
+  ament_target_dependencies(mvs_camera_node rclcpp sensor_msgs cv_bridge)
+  install(TARGETS mvs_camera_node DESTINATION lib/${PROJECT_NAME})
+  message(STATUS "MVS SDK found at ${MVS_SDK_ROOT}: mvs_camera_node enabled")
+else()
+  message(STATUS "MVS SDK not found at ${MVS_SDK_ROOT}: mvs_camera_node disabled")
+endif()
+
 ament_package()
