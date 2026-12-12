@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "mode": "latency",
+  "checks": [
+    {
+      "name": "node_started",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "image_subscription_discovered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "latency_samples",
+      "ok": true,
+      "detail": "{'n': 71, 'mean': 56.16, 'min': 45.98, 'max': 81.56, 'p95': 65.16, 'rate_hz': 22.1}"
+    }
+  ],
+  "time": {
+    "latency": {
+      "n": 71,
+      "mean": 56.16,
+      "min": 45.98,
+      "max": 81.56,
+      "p95": 65.16,
+      "rate_hz": 22.1
+    }
+  },
+  "params": {
+    "fps": 50.0,
+    "slowdown_ms": 45.0,
+    "qos_depth": 1
+  },
+  "publish_rate_hz": 50.0,
+  "node_alive_at_end": true,
+  "node_exit_code": 0,
+  "max_latency_ms": 81.56
+}

@@ -1,0 +1,51 @@
+%YAML:1.0
+---
+# Parameter set for the provided offline frame (720x432, low exposure).
+# Every length below is in pixels of the ORIGINAL image.
+
+# --- segmentation on luma ---------------------------------------------------
+# The offline frame is a short-exposure capture: background mean luma is ~24,
+# light bars 200-250, the white number 160-250. 150 keeps both near and far
+# bars while the number sticker stays an independent piece of evidence.
+gray_threshold: 150
+
+# --- single light bar -------------------------------------------------------
+# 6 px at f ~= 1667 px and 55 mm bar length corresponds to ~15 m, i.e. beyond
+# the intended working range of this offline frame (near bar 24-34 px).
+min_bar_area_px: 8
+min_bar_length_px: 6.0
+max_bar_width_px: 24.0
+min_bar_aspect: 1.6
+# A red/blue bar on a rolling plate can tilt, but 30 deg is still well inside
+# the range where "top endpoint = smaller y" is valid.
+max_bar_tilt_deg: 30.0
+# |mean(R-B)| below 12 means no stable color -> reject white lamps/tubes.
+min_color_chroma: 12.0
+
+# --- bar pair (object model) ------------------------------------------------
+# 135 mm gap / 55 mm bar = 2.45 nominal; 1.1..3.6 covers perspective and the
+# model differences between large and small plates.
+min_gap_length_ratio: 1.1
+max_gap_length_ratio: 3.6
+max_length_ratio: 1.5
+max_parallel_deg: 20.0
+max_center_dy_ratio: 0.6
+reject_inner_bar: 1
+inner_bar_length_ratio: 0.75
+
+# --- independent evidence: the white number between the bars ----------------
+enable_number_check: 1
+number_brightness_ratio: 0.45
+number_min_fraction: 0.05
+number_min_pixels: 6
+
+# --- key point refinement ---------------------------------------------------
+# Only near bars (>= 14 px) are refined: for a 5x12 px far bar the 50% luma
+# crossing is dominated by bloom and would move the corner by >1 px.
+refine_corners: 1
+min_refine_length_px: 14.0
+refine_search_ratio: 0.30
+refine_brightness_ratio: 0.5
+
+# --- conflict resolution ----------------------------------------------------
+nms_iou: 0.4

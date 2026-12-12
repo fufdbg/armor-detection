@@ -1,0 +1,4 @@
+label,image,n_armors,background_mean,bar_median,bar_max,number_mean,number_max
+0.6x,/tmp/exp_0.6.png,0,14.28,,,,
+1.0x,assets/offline_frame.jpg,2,24.42,240.0,254,146.0,225
+1.6x,/tmp/exp_1.6.png,2,38.07,255.0,255,190.4,255

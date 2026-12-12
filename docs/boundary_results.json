@@ -1,0 +1,264 @@
+[
+  {
+    "kind": "distance",
+    "scale": 0.9,
+    "implied_distance_factor": 1.11,
+    "n": 2,
+    "colors": [
+      "RED",
+      "BLUE"
+    ],
+    "stats": {
+      "contours": 30,
+      "bars": 7,
+      "pairs": 3,
+      "verified": 2,
+      "final": 2
+    }
+  },
+  {
+    "kind": "distance",
+    "scale": 0.8,
+    "implied_distance_factor": 1.25,
+    "n": 2,
+    "colors": [
+      "RED",
+      "BLUE"
+    ],
+    "stats": {
+      "contours": 30,
+      "bars": 7,
+      "pairs": 3,
+      "verified": 2,
+      "final": 2
+    }
+  },
+  {
+    "kind": "distance",
+    "scale": 0.7,
+    "implied_distance_factor": 1.43,
+    "n": 2,
+    "colors": [
+      "RED",
+      "BLUE"
+    ],
+    "stats": {
+      "contours": 29,
+      "bars": 5,
+      "pairs": 2,
+      "verified": 2,
+      "final": 2
+    }
+  },
+  {
+    "kind": "distance",
+    "scale": 0.6,
+    "implied_distance_factor": 1.67,
+    "n": 2,
+    "colors": [
+      "RED",
+      "BLUE"
+    ],
+    "stats": {
+      "contours": 25,
+      "bars": 4,
+      "pairs": 2,
+      "verified": 2,
+      "final": 2
+    }
+  },
+  {
+    "kind": "distance",
+    "scale": 0.55,
+    "implied_distance_factor": 1.82,
+    "n": 1,
+    "colors": [
+      "RED"
+    ],
+    "stats": {
+      "contours": 24,
+      "bars": 2,
+      "pairs": 1,
+      "verified": 1,
+      "final": 1
+    }
+  },
+  {
+    "kind": "distance",
+    "scale": 0.5,
+    "implied_distance_factor": 2.0,
+    "n": 1,
+    "colors": [
+      "RED"
+    ],
+    "stats": {
+      "contours": 23,
+      "bars": 2,
+      "pairs": 1,
+      "verified": 1,
+      "final": 1
+    }
+  },
+  {
+    "kind": "distance",
+    "scale": 0.45,
+    "implied_distance_factor": 2.22,
+    "n": 1,
+    "colors": [
+      "RED"
+    ],
+    "stats": {
+      "contours": 21,
+      "bars": 2,
+      "pairs": 1,
+      "verified": 1,
+      "final": 1
+    }
+  },
+  {
+    "kind": "distance",
+    "scale": 0.4,
+    "implied_distance_factor": 2.5,
+    "n": 1,
+    "colors": [
+      "RED"
+    ],
+    "stats": {
+      "contours": 18,
+      "bars": 2,
+      "pairs": 1,
+      "verified": 1,
+      "final": 1
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 0,
+    "n": 2,
+    "colors": [
+      "RED",
+      "BLUE"
+    ],
+    "stats": {
+      "contours": 40,
+      "bars": 7,
+      "pairs": 3,
+      "verified": 2,
+      "final": 2
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 10,
+    "n": 2,
+    "colors": [
+      "RED",
+      "BLUE"
+    ],
+    "stats": {
+      "contours": 33,
+      "bars": 7,
+      "pairs": 3,
+      "verified": 2,
+      "final": 2
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 20,
+    "n": 2,
+    "colors": [
+      "RED",
+      "BLUE"
+    ],
+    "stats": {
+      "contours": 31,
+      "bars": 6,
+      "pairs": 3,
+      "verified": 2,
+      "final": 2
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 25,
+    "n": 1,
+    "colors": [
+      "RED"
+    ],
+    "stats": {
+      "contours": 29,
+      "bars": 3,
+      "pairs": 1,
+      "verified": 1,
+      "final": 1
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 30,
+    "n": 1,
+    "colors": [
+      "RED"
+    ],
+    "stats": {
+      "contours": 27,
+      "bars": 2,
+      "pairs": 1,
+      "verified": 1,
+      "final": 1
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 35,
+    "n": 0,
+    "colors": [],
+    "stats": {
+      "contours": 20,
+      "bars": 1,
+      "pairs": 0,
+      "verified": 0,
+      "final": 0
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 40,
+    "n": 0,
+    "colors": [],
+    "stats": {
+      "contours": 22,
+      "bars": 0,
+      "pairs": 0,
+      "verified": 0,
+      "final": 0
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 45,
+    "n": 0,
+    "colors": [],
+    "stats": {
+      "contours": 22,
+      "bars": 0,
+      "pairs": 0,
+      "verified": 0,
+      "final": 0
+    }
+  },
+  {
+    "kind": "roll",
+    "angle_deg": 60,
+    "n": 0,
+    "colors": [],
+    "stats": {
+      "contours": 28,
+      "bars": 0,
+      "pairs": 0,
+      "verified": 0,
+      "final": 0
+    }
+  }
+]

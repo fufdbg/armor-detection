@@ -1,0 +1,114 @@
+{
+  "red": {
+    "target_pixels": 383,
+    "gray_median": 211.0,
+    "chroma_median": 47.0,
+    "threshold_table": [
+      {
+        "feature": "gray",
+        "threshold": 60,
+        "target_kept": 357,
+        "target_fraction": 0.9321,
+        "background_admitted": 5744
+      },
+      {
+        "feature": "gray",
+        "threshold": 100,
+        "target_kept": 321,
+        "target_fraction": 0.8381,
+        "background_admitted": 3099
+      },
+      {
+        "feature": "gray",
+        "threshold": 150,
+        "target_kept": 260,
+        "target_fraction": 0.6789,
+        "background_admitted": 196
+      },
+      {
+        "feature": "gray",
+        "threshold": 200,
+        "target_kept": 207,
+        "target_fraction": 0.5405,
+        "background_admitted": 111
+      },
+      {
+        "feature": "chroma",
+        "threshold": 40,
+        "target_kept": 209,
+        "target_fraction": 0.5457,
+        "background_admitted": 2754
+      },
+      {
+        "feature": "chroma",
+        "threshold": 60,
+        "target_kept": 152,
+        "target_fraction": 0.3969,
+        "background_admitted": 2209
+      },
+      {
+        "feature": "chroma",
+        "threshold": 100,
+        "target_kept": 33,
+        "target_fraction": 0.0862,
+        "background_admitted": 861
+      }
+    ]
+  },
+  "blue": {
+    "target_pixels": 132,
+    "gray_median": 208.0,
+    "chroma_median": 85.5,
+    "threshold_table": [
+      {
+        "feature": "gray",
+        "threshold": 60,
+        "target_kept": 128,
+        "target_fraction": 0.9697,
+        "background_admitted": 5744
+      },
+      {
+        "feature": "gray",
+        "threshold": 100,
+        "target_kept": 119,
+        "target_fraction": 0.9015,
+        "background_admitted": 3099
+      },
+      {
+        "feature": "gray",
+        "threshold": 150,
+        "target_kept": 94,
+        "target_fraction": 0.7121,
+        "background_admitted": 196
+      },
+      {
+        "feature": "gray",
+        "threshold": 200,
+        "target_kept": 73,
+        "target_fraction": 0.553,
+        "background_admitted": 111
+      },
+      {
+        "feature": "chroma",
+        "threshold": 40,
+        "target_kept": 128,
+        "target_fraction": 0.9697,
+        "background_admitted": 14360
+      },
+      {
+        "feature": "chroma",
+        "threshold": 60,
+        "target_kept": 93,
+        "target_fraction": 0.7045,
+        "background_admitted": 2668
+      },
+      {
+        "feature": "chroma",
+        "threshold": 100,
+        "target_kept": 49,
+        "target_fraction": 0.3712,
+        "background_admitted": 116
+      }
+    ]
+  }
+}

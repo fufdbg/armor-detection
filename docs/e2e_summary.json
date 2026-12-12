@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "mode": "state",
+  "checks": [
+    {
+      "name": "node_started",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "image_subscription_discovered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "warmup_first_frame",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A_all_frames_answered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A_one_message_per_frame",
+      "ok": true,
+      "detail": "10 messages"
+    },
+    {
+      "name": "A_every_frame_has_2_armors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A_colors_red_then_blue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A_header_frame_id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A_header_stamp_passthrough",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B_all_frames_answered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B_one_message_per_frame",
+      "ok": true,
+      "detail": "10 messages"
+    },
+    {
+      "name": "B_empty_armors_array",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C_invalid_frame_publishes_nothing",
+      "ok": true,
+      "detail": "0 messages"
+    },
+    {
+      "name": "D_no_new_frame_publishes_nothing",
+      "ok": true,
+      "detail": "0 messages"
+    },
+    {
+      "name": "E_snapshot_service_ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E_snapshot_files_written",
+      "ok": true,
+      "detail": "['1797054244_954008952_marked.png', '1797054244_954008952_original.png', '1797054244_954008952_result.json']"
+    },
+    {
+      "name": "E_offline_replay_identical",
+      "ok": true,
+      "detail": "live n=2 replay n=2"
+    },
+    {
+      "name": "F_demo_sequence_length",
+      "ok": true,
+      "detail": "[2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2]"
+    },
+    {
+      "name": "F_state_pattern_2_0_2",
+      "ok": true,
+      "detail": "[2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2]"
+    },
+    {
+      "name": "F_shifted_position_tracked",
+      "ok": true,
+      "detail": "[331.5, 144.40000915527344]"
+    },
+    {
+      "name": "F_panel_published",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "time": {
+    "latency_fast": {
+      "n": 10,
+      "mean": 5.27,
+      "min": 1.26,
+      "max": 10.36,
+      "p95": 10.36,
+      "rate_hz": 9.4
+    }
+  },
+  "params": {
+    "fps": 30.0,
+    "slowdown_ms": 0.0,
+    "qos_depth": 1
+  },
+  "snapshot_live": {
+    "frame_id": "e2e_camera",
+    "stamp_sec": 1797054244.954,
+    "proc_ms": 5.3887,
+    "n": 2,
+    "stats": {
+      "contours": 40,
+      "bars": 7,
+      "pairs": 3,
+      "verified": 2,
+      "final": 2
+    },
+    "armors": [
+      {
+        "color": "RED",
+        "score": 0.9838,
+        "corners": [
+          [
+            291.5,
+            126.4
+          ],
+          [
+            353.5,
+            127.1716
+          ],
+          [
+            353.5,
+            152.4011
+          ],
+          [
+            291.5,
+            151.2988
+          ]
+        ]
+      },
+      {
+        "color": "BLUE",
+        "score": 0.9842,
+        "corners": [
+          [
+            596.5,
+            96.0
+          ],
+          [
+            622.0,
+            96.0
+          ],
+          [
+            622.0,
+            107.0
+          ],
+          [
+            596.5,
+            107.0
+          ]
+        ]
+      }
+    ]
+  },
+  "snapshot_replay": {
+    "frame_id": "offline",
+    "stamp_sec": 0.0,
+    "proc_ms": 1.8543,
+    "n": 2,
+    "stats": {
+      "contours": 40,
+      "bars": 7,
+      "pairs": 3,
+      "verified": 2,
+      "final": 2
+    },
+    "armors": [
+      {
+        "color": "RED",
+        "score": 0.9838,
+        "corners": [
+          [
+            291.5,
+            126.4
+          ],
+          [
+            353.5,
+            127.1716
+          ],
+          [
+            353.5,
+            152.4011
+          ],
+          [
+            291.5,
+            151.2988
+          ]
+        ]
+      },
+      {
+        "color": "BLUE",
+        "score": 0.9842,
+        "corners": [
+          [
+            596.5,
+            96.0
+          ],
+          [
+            622.0,
+            96.0
+          ],
+          [
+            622.0,
+            107.0
+          ],
+          [
+            596.5,
+            107.0
+          ]
+        ]
+      }
+    ]
+  },
+  "node_alive_at_end": true,
+  "node_exit_code": 0
+}

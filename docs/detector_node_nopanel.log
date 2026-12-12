@@ -1,0 +1,13 @@
+[INFO] [1797054213.634660482] [armor_detector]: loaded detector parameters from 'src/armor_detector/config/offline.yaml'
+[INFO] [1797054213.636302443] [armor_detector]: armor_detector ready: sub='/image_raw' (qos keep_last=1, best_effort) pub='/armor_detection' image='/armor_detection/image' panel=off
+[INFO] [1797054214.092380393] [armor_detector]: frames=1 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=3.75 ms
+[INFO] [1797054214.123228548] [armor_detector]: frames=2 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.07 ms
+[INFO] [1797054214.156026387] [armor_detector]: frames=3 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.09 ms
+[INFO] [1797054214.790052935] [armor_detector]: frames=4 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.18 ms
+[INFO] [1797054215.090110137] [armor_detector]: frames=5 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.11 ms
+[INFO] [1797054215.122972728] [armor_detector]: frames=6 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.09 ms
+[INFO] [1797054215.156491689] [armor_detector]: frames=7 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.08 ms
+[INFO] [1797054216.089691048] [armor_detector]: frames=8 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.10 ms
+[INFO] [1797054216.324013362] [armor_detector]: frames=9 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=2.14 ms
+[INFO] [1797054216.623822606] [armor_detector]: frames=10 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=1.95 ms
+[INFO] [1797054217.499057578] [rclcpp]: signal_handler(SIGINT/SIGTERM)

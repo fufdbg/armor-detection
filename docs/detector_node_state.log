@@ -1,0 +1,69 @@
+[INFO] [1797054240.939752989] [armor_detector]: loaded detector parameters from 'src/armor_detector/config/offline.yaml'
+[INFO] [1797054240.941500867] [armor_detector]: armor_detector ready: sub='/image_raw' (qos keep_last=1, best_effort) pub='/armor_detection' image='/armor_detection/image' panel=/armor_detection/panel
+[INFO] [1797054241.220695065] [armor_detector]: frames=1 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=8.92 ms
+[INFO] [1797054241.226565424] [armor_detector]: frames=2 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.25 ms
+[INFO] [1797054241.231636286] [armor_detector]: frames=3 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.92 ms
+[INFO] [1797054241.236741992] [armor_detector]: frames=4 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.97 ms
+[INFO] [1797054241.243478113] [armor_detector]: frames=5 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.06 ms
+[INFO] [1797054242.259878540] [armor_detector]: frames=6 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.88 ms
+[INFO] [1797054242.265218958] [armor_detector]: frames=7 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.18 ms
+[INFO] [1797054242.270348892] [armor_detector]: frames=8 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.99 ms
+[INFO] [1797054242.274826115] [armor_detector]: frames=9 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.35 ms
+[INFO] [1797054242.279264709] [armor_detector]: frames=10 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.34 ms
+[INFO] [1797054242.283985664] [armor_detector]: frames=11 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.60 ms
+[INFO] [1797054242.287174786] [armor_detector]: frames=12 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.07 ms
+[INFO] [1797054242.290448493] [armor_detector]: frames=13 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.20 ms
+[INFO] [1797054242.293753424] [armor_detector]: frames=14 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.22 ms
+[INFO] [1797054242.297585824] [armor_detector]: frames=15 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.74 ms
+[INFO] [1797054242.300817090] [armor_detector]: frames=16 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.14 ms
+[INFO] [1797054242.304018577] [armor_detector]: frames=17 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.13 ms
+[INFO] [1797054242.307345411] [armor_detector]: frames=18 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.25 ms
+[INFO] [1797054242.311212472] [armor_detector]: frames=19 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.79 ms
+[INFO] [1797054242.314394301] [armor_detector]: frames=20 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.09 ms
+[INFO] [1797054242.317990062] [armor_detector]: frames=21 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.51 ms
+[ERROR] [1797054242.318028344] [armor_detector]: invalid frame: width=0 height=0 bytes=0
+[ERROR] [1797054242.473112058] [armor_detector]: invalid frame: width=0 height=0 bytes=0
+[ERROR] [1797054242.627410318] [armor_detector]: invalid frame: width=0 height=0 bytes=0
+[ERROR] [1797054242.781010970] [armor_detector]: invalid frame: width=0 height=0 bytes=0
+[ERROR] [1797054242.935046588] [armor_detector]: invalid frame: width=0 height=0 bytes=0
+[INFO] [1797054244.701045592] [armor_detector]: snapshot armed: the next valid frame will be saved to /tmp/armor_snapshots
+[INFO] [1797054244.959976629] [armor_detector]: frames=22 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.39 ms
+[INFO] [1797054244.971412957] [armor_detector]: snapshot saved: /tmp/armor_snapshots/1797054244_954008952_original.png / _marked.png / _result.json (header stamp 1797054244.954009056, n=2)
+[INFO] [1797054245.513088316] [armor_detector]: frames=23 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=6.32 ms
+[INFO] [1797054245.518390949] [armor_detector]: frames=24 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.11 ms
+[INFO] [1797054246.024455591] [armor_detector]: frames=25 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.51 ms
+[INFO] [1797054246.029960328] [armor_detector]: frames=26 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.33 ms
+[INFO] [1797054246.033937515] [armor_detector]: frames=27 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.81 ms
+[INFO] [1797054246.037630925] [armor_detector]: frames=28 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.54 ms
+[INFO] [1797054246.041996925] [armor_detector]: frames=29 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=4.22 ms
+[INFO] [1797054246.046122584] [armor_detector]: frames=30 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.94 ms
+[INFO] [1797054246.051077419] [armor_detector]: frames=31 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.81 ms
+[INFO] [1797054246.055779346] [armor_detector]: frames=32 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.55 ms
+[INFO] [1797054246.060401376] [armor_detector]: frames=33 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.49 ms
+[INFO] [1797054246.064916831] [armor_detector]: frames=34 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.37 ms
+[INFO] [1797054246.069649756] [armor_detector]: frames=35 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.61 ms
+[INFO] [1797054246.074354638] [armor_detector]: frames=36 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.55 ms
+[INFO] [1797054246.079537905] [armor_detector]: frames=37 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=5.06 ms
+[INFO] [1797054246.084288778] [armor_detector]: frames=38 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.63 ms
+[INFO] [1797054246.088255969] [armor_detector]: frames=39 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.86 ms
+[INFO] [1797054246.092147788] [armor_detector]: frames=40 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.76 ms
+[INFO] [1797054246.096416535] [armor_detector]: frames=41 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=4.14 ms
+[INFO] [1797054246.100261068] [armor_detector]: frames=42 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.69 ms
+[INFO] [1797054246.105293684] [armor_detector]: frames=43 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.90 ms
+[INFO] [1797054246.110255335] [armor_detector]: frames=44 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.82 ms
+[INFO] [1797054246.114825831] [armor_detector]: frames=45 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.42 ms
+[INFO] [1797054246.119443006] [armor_detector]: frames=46 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.50 ms
+[INFO] [1797054246.124479125] [armor_detector]: frames=47 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.91 ms
+[INFO] [1797054246.129533555] [armor_detector]: frames=48 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.91 ms
+[INFO] [1797054246.134560626] [armor_detector]: frames=49 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.88 ms
+[INFO] [1797054246.139637524] [armor_detector]: frames=50 armors=2 contours=40 bars=7 pairs=3 verified=2 proc=4.93 ms
+[INFO] [1797054246.143712198] [armor_detector]: frames=51 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.95 ms
+[INFO] [1797054246.147273199] [armor_detector]: frames=52 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.44 ms
+[INFO] [1797054246.151081755] [armor_detector]: frames=53 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=3.69 ms
+[INFO] [1797054246.411750305] [armor_detector]: frames=54 armors=0 contours=27 bars=3 pairs=0 verified=0 proc=7.59 ms
+[INFO] [1797054246.420053673] [armor_detector]: frames=55 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=8.07 ms
+[INFO] [1797054246.425007157] [armor_detector]: frames=56 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.80 ms
+[INFO] [1797054246.430128419] [armor_detector]: frames=57 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.98 ms
+[INFO] [1797054246.434985371] [armor_detector]: frames=58 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.72 ms
+[INFO] [1797054246.439880735] [armor_detector]: frames=59 armors=2 contours=41 bars=7 pairs=3 verified=2 proc=4.78 ms
+[INFO] [1797054246.857584880] [rclcpp]: signal_handler(SIGINT/SIGTERM)
