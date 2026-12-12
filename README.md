@@ -139,6 +139,19 @@ ros2 topic echo /armor_detection --once
 曝光经验值：**室内反射光目标 8～20 ms；自发光灯条 1～5 ms**。先把背景压暗、灯条不过曝，
 再谈阈值。相机是独占访问，MVS Viewer 开着时节点会报 `MV_CC_OpenDevice failed`。
 
+现场样件的两个常见坑：
+
+- **灯条必须接近竖直**（单灯条倾角上限 30°）。横放/倒放的板会在单灯条筛选级被直接拒掉，
+  表现为 `contours` 很多但 `bars=0` 或 `pairs=0`。
+- **数字比灯条暗太多**时（例如数字灰度 ~40、灯条已接近饱和），末级数字证据要求数字达到
+  灯条亮度的 45%，会失败。这种样件用 `camera_dim.yaml`（关闭数字证据，只靠几何 + 颜色）：
+
+  ```bash
+  CONFIG=src/armor_detector/config/camera_dim.yaml ./start_demo.sh
+  ```
+
+  数字正常明亮（反光/背光）的样件仍应使用 `camera.yaml`，保留末级证据。
+
 ### 2.2 无相机时的等价演示链路
 
 本环境没有 `/dev/video*`，因此用**同一话题契约**的图像序列源代替相机：三帧依次为

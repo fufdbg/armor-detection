@@ -17,9 +17,12 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
-    config = os.path.join(
+    default_config = os.path.join(
         get_package_share_directory('armor_detector'), 'config', 'camera.yaml')
 
+    config_arg = DeclareLaunchArgument(
+        'config', default_value=default_config,
+        description='detector parameter file (camera.yaml or camera_dim.yaml)')
     serial_arg = DeclareLaunchArgument(
         'serial', default_value='', description='camera serial, empty = first device')
     exposure_arg = DeclareLaunchArgument(
@@ -56,7 +59,7 @@ def generate_launch_description():
         name='armor_detector',
         output='screen',
         parameters=[{
-            'config_file': config,
+            'config_file': LaunchConfiguration('config'),
             'image_topic': '/image_raw',
             'detection_topic': '/armor_detection',
             'result_image_topic': '/armor_detection/image',
@@ -69,5 +72,5 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        serial_arg, exposure_arg, gain_arg, fps_arg, width_arg, height_arg,
+        config_arg, serial_arg, exposure_arg, gain_arg, fps_arg, width_arg, height_arg,
         camera, detector])

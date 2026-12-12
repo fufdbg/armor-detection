@@ -32,10 +32,12 @@ done
 
 EXPOSURE_US=${EXPOSURE_US:-15000.0}
 GAIN_DB=${GAIN_DB:-0.0}
+CONFIG=${CONFIG:-$PWD/src/armor_detector/config/camera.yaml}
 
+echo "[start_demo] config=${CONFIG}"
 echo "[start_demo] camera exposure=${EXPOSURE_US} us, gain=${GAIN_DB} dB"
 ros2 launch armor_detector_ros mvs.launch.py \
-  exposure_us:="${EXPOSURE_US}" gain_db:="${GAIN_DB}" &
+  config:="${CONFIG}" exposure_us:="${EXPOSURE_US}" gain_db:="${GAIN_DB}" &
 LAUNCH_PID=$!
 
 sleep 4

@@ -1,0 +1,43 @@
+%YAML:1.0
+---
+# Variant for samples whose number sticker is much darker than the light bars
+# (e.g. a printed "3" plate lit only by the bar spill). The number evidence is
+# disabled here: geometry + colour only. Use camera.yaml when the number is
+# bright enough (retro-reflective / back-lit), which is the intended design.
+#
+# Initial parameter set for a real camera. This is a STARTING POINT, not a
+# calibrated set: run tools/measure_distribution.py on your own frames and
+# re-tune gray_threshold / min_bar_length_px. See README "设计记录".
+#
+# Exposure assumption: manual exposure tuned so background is dark and the
+# number sticker is still visible (see the exposure table in README).
+
+gray_threshold: 170
+
+min_bar_area_px: 6
+# 5 px at f ~= 1667 px ~ 18 m; tighten once the real working range is known.
+min_bar_length_px: 5.0
+max_bar_width_px: 30.0
+min_bar_aspect: 1.6
+max_bar_tilt_deg: 30.0
+min_color_chroma: 15.0
+
+min_gap_length_ratio: 1.1
+max_gap_length_ratio: 3.6
+max_length_ratio: 1.5
+max_parallel_deg: 20.0
+max_center_dy_ratio: 0.6
+reject_inner_bar: 1
+inner_bar_length_ratio: 0.75
+
+enable_number_check: 0
+number_brightness_ratio: 0.45
+number_min_fraction: 0.05
+number_min_pixels: 6
+
+refine_corners: 1
+min_refine_length_px: 14.0
+refine_search_ratio: 0.30
+refine_brightness_ratio: 0.5
+
+nms_iou: 0.4
